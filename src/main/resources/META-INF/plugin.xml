@@ -1,15 +1,22 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.github.jordanodremio.jordanopuffinreader</id>
-    <name>Jordano-Puffin-Reader</name>
-    <vendor>jordano-dremio</vendor>
+    <name>Puffin Reader</name>
+    <vendor url="https://github.com/Jordano-Dremio/Jordano-Puffin-Reader">Jordano Mark</vendor>
+
+    <description><![CDATA[
+    Inspect Apache Iceberg Puffin files. Drag and drop a .puffin file to view deletion vectors
+    in a readable table format with per-file row counts.
+    ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
-    <resource-bundle>messages.MyBundle</resource-bundle>
-
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.jordanodremio.jordanopuffinreader.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.jordanodremio.jordanopuffinreader.startup.MyProjectActivity" />
+        <toolWindow
+            factoryClass="com.github.jordanodremio.jordanopuffinreader.toolWindow.PuffinToolWindowFactory"
+            id="Puffin Reader"
+            anchor="bottom"
+            icon="AllIcons.FileTypes.Any_type"
+        />
     </extensions>
 </idea-plugin>
